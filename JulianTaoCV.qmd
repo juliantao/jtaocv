@@ -44,25 +44,14 @@ tribble(
 
 # Honors and Awards
 
-```{r awards, results='asis'}
-awards <- tribble(
-  ~Year, ~Award,
-  2020, "The 10th Anniversary Excellent Paper Award, Journal of Rock Mechanics and Geotechnical Engineering",
-  2017, "CAREER Award, National Science Foundation",
-  2017, "Gary W. Johnson Young Civil Engineer of the Year Award, ASCE Akron-Canton Section",
-  2017, "Excellent Paper Award, The 2017 International Conference on Transportation Infrastructure and Materials",
-  2017, "Keynote Speaker, The 2nd Transportation Research Congress, Beijing, China",
-  2016, "Summer Faculty Fellowship, University of Akron",
-  2015, "Highlight paper, IFCEE 2015",
-  2014, "Biomimicry Research and Innovation Center Research Incentive Grant, University of Akron",
-  2014, "ExCEED 2014 Teaching Fellow, ASCE",
-  2013, "Geo-institute Travel Award, ASCE Geo-congress 2013",
-  2013, "Roy Harley Prize, Case Western Reserve University",
-  2012, "Highlight paper, Smart Materials and Structures",
-  2012, "USUCGER Travel Award, 1st USUCGER Early Career Geotechnical Conference and NSF CMMI Research and Innovation Conference",
-  2012, "Craig J. Miller Memorial Award, Case Western Reserve University",
-  2011, "SGS-Graduate Student Travel Award, Case Western Reserve University",
-) %>%
+```{r honors, results='asis'}
+jthonors |>
+  arrange(-Year) |>
+  mutate(
+    Year = as.character(Year),
+    Award = as.character(Award),
+  ) |>
+  select(Year, Award) |>
   baretable(align = "lp{0.8in}p{6in}")
 ```
 

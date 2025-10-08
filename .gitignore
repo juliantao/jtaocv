@@ -239,3 +239,5 @@ Rpackages.Rout
 JulianTaoCV-nocite.pdf
 JulianTaoCV-nocite.qmd
 _freeze
+
+**/*.quarto_ipynb
