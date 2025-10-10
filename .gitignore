@@ -238,6 +238,7 @@ Rpackages.Rout
 /.quarto/
 JulianTaoCV-nocite.pdf
 JulianTaoCV-nocite.qmd
-_freeze
+/_freeze/
+/_archive/
 
 **/*.quarto_ipynb
