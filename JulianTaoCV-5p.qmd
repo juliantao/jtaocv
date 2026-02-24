@@ -92,7 +92,7 @@ As of **`r format(Sys.time(), "%B %e, %Y")`**, my h-index is **`r jtcite$All[2]`
 
 ```{r research-papers-bio, results='asis'}
 jtpubs[c(
-  "BLL+17", "BSB+23", "HT20", "HTB+20", "HYT13", "LHT+21a", "LT15", "LTL17", "LvT22", "MDA+22", "STL+17", "Tao21", "THT19", "THT20a", "TL15a", "TLWB18", "TSWY13", "TT22", "TY12", "TY16", "WT19", "WTB+18", "ZHT23", "ZT22a"
+  "BLL+17", "BSB+23", "HT20", "HTB+20", "HYT13", "LHT+21a", "LT15", "LTL17", "LvT22", "MDA+22", "STL+17", "Tao21", "THT19", "THT20a", "TL15a", "TLWB18", "TSWY13", "TT22", "TY12", "TY16", "WT19", "WTB+18", "ZHT23", "ZT22a", "LVT26", "ST26", "ST26a"
   )] |>
   add_bib_section()
 ```

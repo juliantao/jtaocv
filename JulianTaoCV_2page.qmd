@@ -90,7 +90,7 @@ As of `r format(Sys.time(), "%B %e, %Y")`, my h-index is `r jtcite$All[2]` and i
 ```{r selectpub}
 #| output: asis
 jtpubs[c(
-         "HTB+20", "Tao21", "THT20a", "THT19", "TT22", "ZHT23", "SPT23", "ZT23", "ZT22a", "STLT23"
+         "HTB+20", "Tao21", "THT20a", "THT19", "TT22", "ZHT23", "SPT23", "ZT23", "ZT22a", "STLT23", "ST26", "LTV26"
   )] |>
   add_bib_section()
 ```

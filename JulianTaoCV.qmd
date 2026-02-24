@@ -175,6 +175,13 @@ jtpubs[bibtype == "Online"] |>
   add_bib_section()
 ```
 
+# Datasets
+
+```{r datasets, results='asis'}
+jtpubs[bibtype == "Misc"] |>
+  add_bib_section()
+```
+
 # Working Papers
 
 ```{r working-papers, results='asis'}

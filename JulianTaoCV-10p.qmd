@@ -199,7 +199,7 @@ jtunivserv |>
 
 ```{r profserv, results='asis'}
 jtcommittee |>
-  filter(Start > 2014) |>
+  filter(Start > 2016) |>
   arrange(-Start) |>
   mutate(
     Start = as.character(Start),
@@ -250,7 +250,7 @@ allstudents |>
 
 ```{r asuteaching, results='asis'}
 allteaching |>
-  filter(TermYear > 2020) |>
+  filter(TermYear > 2021) |>
   select(CourseTitle, TermYear, Enrollment, JTevaluation) |>
   filter(grepl("CEE", CourseTitle)) |>
   baretable(align = "lp{3in}p{1in}p{1in}p{1.5in}")
