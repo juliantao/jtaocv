@@ -1,7 +1,7 @@
 Start,End,Journal,Role,Type
-2025,2026, "1st theme issue in Bio/Eco Column by ENGINEERING Structure and Civil Engineering,Co-editor,editorial_editor
-2023,2025,Proceedings of International Conference on Bio-mediated and Bio-inspired Geotechnics, Editor, editorial_editor
-2022,,Biogeotechnics, Associate Editor, editorial_editor
-2022,2023,Special Issue on "Bio-inspired Geotechnics" by Acta Geotechnica,Co-editor,editorial_editor
-2022,2024,Special Issue on "Bio-inspired Burrowing Robots" by Frontiers in Robotics and AI,Co-editor,editorial_editor
+2025,2026,"Bio/Eco Column: Advancing Sustainable Infrastructure through Cross-Disciplinary Applications in Bio/Ecological Technologies, ENGINEERING Structure and Civil Engineering",Co-Editor,editorial_editor
+2023,2025,Proceedings of the 2025 International Conference on Bio-mediated and Bio-inspired Geotechnics,Lead Editor,proceedings_editor
+2022,,Biogeotechnics,Associate Editor,editorial_editor
+2022,2023,"Special issue on bio-inspired geotechnics, Acta Geotechnica",Co-Editor,editorial_editor
+2022,2024,"Exploring Burrowing in Biological and Robotic Systems, Frontiers in Robotics and AI",Topic Editor,editorial_editor
 2017,,Journal of Testing and Evaluation,Editorial Board Member,editorial_board

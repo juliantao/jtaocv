@@ -28,21 +28,29 @@ jthonors <- readr::read_csv("./data/jthonors.csv")
 jtunivserv <- readr::read_csv("./data/jtunivserv.csv")
 
 # allstudents data
+cv_year <- as.integer(format(Sys.Date(), "%Y"))
 allstudents <- jtstudents |>
   arrange(-Start) |>
   mutate(
+    Status = case_when(
+      Start > cv_year ~ "Incoming",
+      is.na(End) | End > cv_year ~ "Current",
+      TRUE ~ "Completed"
+    ),
     Start = as.character(Start),
     End = as.character(End),
     End = tidyr::replace_na(End, ""),
     Note = as.character(Note),
     Note = tidyr::replace_na(Note, ""),
-    Years = if_else(End == Start,
-      as.character(Start),
-      paste(Start, "--", End, sep = "")
+    Years = case_when(
+      Status == "Incoming" ~ paste0(Start, " (incoming)"),
+      End == Start ~ Start,
+      TRUE ~ paste0(Start, "--", End)
     ),
-    TopicNotes = if_else(Note == "",
-      Topic,
-      paste(Topic, ", \\emph{", Note, "}", sep = "")
+    TopicNotes = case_when(
+      Note == "" ~ Topic,
+      is.na(Topic) ~ paste0("\\emph{", Note, "}"),
+      TRUE ~ paste0(Topic, ", \\emph{", Note, "}")
     )
   )
 
@@ -52,7 +60,7 @@ allteaching <- jtteaching |>
   mutate(
     CourseTitle = paste(Department, "-", Course, " ", Title, sep = ""),
     TermYear = paste(Year, " ", Term, sep = ""),
-    JTevaluation = paste(Instructor, "/", College, sep = "")
+    JTevaluation = if_else(is.na(Instructor), "", paste0(Instructor, "/", College))
   )
 
 # allgrants data
@@ -64,15 +72,15 @@ allgrants <- jtgrants |>
     End = tidyr::replace_na(End, ""),
     Co = tidyr::replace_na(Co, ""),
     Share = as.character(Share),
-    Period = paste0(Start, ifelse(is.na(End), "", paste0("--", End))),
+    Period = if_else(Start == End, Start, paste0(Start, "--", End)),
     People = if_else(Co == "",
       paste("PI: ", PI, sep = ""),
       paste("PI: ", PI, "; Co-PI: ", Co, sep = ""),
     ),
-    Entry = paste(People, ". ``", Title, "''. ",
-      "\\emph{", Agency, "}. ",
-      "Share: ", Share, "\\%.",
-      sep = ""
+    Entry = paste0(
+      sub("[.]$", "", People), ". ``", Title, "''. ",
+      "\\emph{", sub("[.]$", "", Agency), "}. Share: ", Share, "\\%.",
+      if_else(Status == "Deferred", " Deferred.", "")
     ),
     Amount = dollars(Amount)
   )
@@ -111,13 +119,18 @@ nasujournal <- jtpubs |>
 
 npub_editorial <- jtpubs |>
   as_tibble() |>
-  filter(bibtype == "Editorial") |>
+  filter(bibtype == "Editorial" | (bibtype == "Article" & entrysubtype == "editorial")) |>
   NROW()
 
 nunpublished <- jtpubs |>
   as_tibble() |>
   filter(bibtype == "Unpublished") |>
   NROW()
+
+n_in_preparation <- jtpubs |>
+  as_tibble() |>
+  filter(bibtype == "Unpublished", tolower(pubstate) == "in preparation") |>
+  nrow()
 
 nreport <- jtpubs |>
   as_tibble() |>
@@ -273,6 +286,9 @@ neditorial_board <- jteditorial |>
   as_tibble() |>
   NROW()
 
+nproceedings_edited <- sum(jtorgconfs$Type == "proceedings_editor") +
+  sum(jteditorial$Type == "proceedings_editor")
+
 # Count outreach services
 
 noutreach <- jtoutreach |>
@@ -289,22 +305,26 @@ npostdoc <- allstudents |>
   NROW()
 
 nphd_graduated <- allstudents |>
-  filter(Degree == "PhD", End != "", MyRole != "Thesis Committee Member") |>
+  filter(Degree == "PhD", Status == "Completed", MyRole != "Thesis Committee Member") |>
   as_tibble() |>
   NROW()
 
 nphd_current <- allstudents |>
-  filter(Degree == "PhD", End == "", MyRole != "Thesis Committee Member") |>
+  filter(Degree == "PhD", Status == "Current", MyRole != "Thesis Committee Member") |>
   as_tibble() |>
   NROW()
 
+nphd_incoming <- allstudents |>
+  filter(Degree == "PhD", Status == "Incoming", MyRole != "Thesis Committee Member") |>
+  nrow()
+
 nms_graduated <- allstudents |>
-  filter(Degree == "MS", End != "", MyRole != "Thesis Committee Member") |>
+  filter(Degree == "MS", Status == "Completed", MyRole != "Thesis Committee Member") |>
   as_tibble() |>
   NROW()
 
 nms_current <- allstudents |>
-  filter(Degree == "MS", End == "", MyRole != "Thesis Committee Member") |>
+  filter(Degree == "MS", Status == "Current", MyRole != "Thesis Committee Member") |>
   as_tibble() |>
   NROW()
 
@@ -335,21 +355,19 @@ nteaching_under_time <- allteaching |>
   NROW()
 
 nteaching_grad_time <- allteaching |>
-  filter(Course > 500) |>
+  filter(Course >= 500) |>
   as_tibble() |>
   NROW()
 
 nteaching_under <- allteaching |>
   filter(Course < 500) |>
-  pull(Course) |>
-  unique() |>
-  length()
+  distinct(Department, Course, Title) |>
+  nrow()
 
 nteaching_grad <- allteaching |>
-  filter(Course > 500) |>
-  pull(Course) |>
-  unique() |>
-  length()
+  filter(Course >= 500) |>
+  distinct(Department, Course, Title) |>
+  nrow()
 
 
 nteaching_under_score <- allteaching |>
@@ -359,15 +377,17 @@ nteaching_under_score <- allteaching |>
   round(digits = 1)
 
 nteaching_grad_score <- allteaching |>
-  filter(Course > 500) |>
+  filter(Course >= 500) |>
   pull(Instructor) |>
   mean(na.rm = TRUE) |>
   round(digits = 1)
 
 # Count grant amount
 
-sumgrants <- jtgrants |>
-  filter(Status != "Pending") |>
+funded_grants <- jtgrants |>
+  filter(Status %in% c("Active", "Concluded"))
+
+sumgrants <- funded_grants |>
   pull(Amount) |>
   sum(na.rm = TRUE) |>
   dollars()
@@ -378,28 +398,27 @@ sumpending <- jtgrants |>
   sum(na.rm = TRUE) |>
   dollars()
 
-sumtao <- jtgrants |>
-  filter(Status != "Pending") |>
+sumtao <- funded_grants |>
   mutate(TaoShare = Amount * Share / 100) |>
   pull(TaoShare) |>
   sum(na.rm = TRUE) |>
   dollars()
 
-sumtaopi <- jtgrants |>
-  filter(Status != "Pending", PI == "Julian Tao") |>
+sumtaopi <- funded_grants |>
+  filter(PI == "Julian Tao") |>
   pull(Amount) |>
   sum(na.rm = TRUE) |>
   dollars()
 
 
-sumasu <- jtgrants |>
-  filter(Status != "Pending", Status != "Deferred", Start >= 2018) |>
+sumasu <- funded_grants |>
+  filter(Start >= 2018) |>
   pull(Amount) |>
   sum(na.rm = TRUE) |>
   dollars()
 
-sumasutao <- jtgrants |>
-  filter(Status != "Pending", Status != "Deferred", Start >= 2018) |>
+sumasutao <- funded_grants |>
+  filter(Start >= 2018) |>
   mutate(TaoShare = Amount * Share / 100) |>
   pull(TaoShare) |>
   sum(na.rm = TRUE) |>

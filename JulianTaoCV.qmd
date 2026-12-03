@@ -1,6 +1,9 @@
 ---
 fontsize: 11pt
 format: cv-pdf
+show-funding-summary: false # Set to true to show the summary and each award's amount.
+header-includes:
+  - \usepackage{needspace}
 ---
 
 ```{r import} 
@@ -11,21 +14,21 @@ source("preprocess.R")
 
 ```{r degrees, results='asis'}
 tribble(
-  ~Degree, ~Area, ~Insitution, ~State, ~Years,
-  "\\textbf{PhD} ", "Civil Engineering", "Case Western Reserve University", "Cleveland, US", "2013",
+  ~Degree, ~Area, ~Institution, ~Location, ~Years,
+  "\\textbf{PhD} ", "Civil Engineering", "Case Western Reserve University", "Cleveland, Ohio, USA", "2013",
   "\\textbf{MS} ", "Civil Engineering", "Tongji University", "Shanghai, China", "2009",
   "\\textbf{BS} ", "Civil Engineering", "China University of Geosciences", "Wuhan, China", "2006"
 ) |> 
   baretable()
 ```
 
-# Experiences
+# Academic Appointments
 
 ```{r employment, results='asis'}
 tribble(
   ~Start, ~End, ~Position, ~Institute,
   2018, NA, "\\textbf{Associate Professor}", "School of Sustainable Engineering and the Built Environment, \\newline Arizona State University",
-	2022, 2022, "\\textbf{Guest Professor}", "Institute of Geotechnical Engineering, \\newline University of Natural Resources and Life Sciences (BOKU)",
+	## 2022, 2022, "\\textbf{Guest Professor}", "Institute of Geotechnical Engineering, \\newline University of Natural Resources and Life Sciences (BOKU)",
   2013, 2018, "\\textbf{Assistant Professor}", "Department of Civil Engineering, \\newline University of Akron"
 ) |>
   mutate(
@@ -39,7 +42,7 @@ tribble(
     )
   ) |>
   select(Years, Position, Institute) |>
-  baretable(align = "llp{1.5in}p{6.5in}")
+  baretable(align = "llp{1.5in}p{4.45in}")
 ```
 
 # Honors and Awards
@@ -57,25 +60,22 @@ jthonors |>
 
 # Mission Statement
 
-I am leading the research group Bio-inspired Geotechnics (BiG) in the NSF Research Center for Bio-mediated and Bio-inspired Geotechnics at Arizona State University.
-Our mission is to discover the fundamental mechanisms of various interactions between living things and geological materials, to abstract these mechanisms to engineering design principles, and to translate the design principles to autonomous, efficient, sustainable and intelligent geotechnics.
-We seek the answers at the boundaries of biology, mechanics and engineering. We achieve the BiG goals and extend the impacts from research, teaching, outreach, entrepreneurship and collaboration.
-Our Current research topics include: bio-inspired self-burrowing robots, bio-inspired underground sensing and communication, bio-inspired sustainable countermeasures to natural hazards.
+I lead the Bio-inspired Geotechnics (BiG) research group at Arizona State University. Through our work with the Center for Bio-mediated and Bio-inspired Geotechnics, we study how organisms interact with soil. We draw on biology, mechanics, and engineering to translate those interactions into design principles for autonomous, efficient, intelligent, and sustainable geotechnical systems. We apply these principles to self-burrowing robots, underground sensing and communication, and countermeasures for natural hazards. Teaching, outreach, entrepreneurship, and collaboration extend this work beyond the lab.
 
-# Professional Membership
+# Professional Memberships
 
 ```{r member, results='asis'}
 member <- tribble(
   ~Type, ~Org,
-  "Associate Member", "American Society of Civil Engineers (ASCE) Geo-Institute",
+  "Member", "American Society of Civil Engineers (ASCE) Geo-Institute",
   "Member", "International Society for Soil Mechanics and Geotechnical Engineering (ISSMGE)",
   "Member", "Society for Integrative and Comparative Biology (SICB)",
   "Member", "Institute of Electrical and Electronics Engineers (IEEE)",
-  "Member", "International Society for Optical Engineering (SPIE)",
+  "Member", "SPIE, the international society for optics and photonics",
   "Member", "Transportation Research Board (TRB)",
 #  "Member", "International Association of Chinese Infrastructure Professionals (IACIP)",
 ) %>%
-  baretable(align = "lp{1.5in}p{6in}")
+  baretable(align = "lp{1.5in}p{5.3in}")
 ```
 
 \vspace{2em}
@@ -87,22 +87,22 @@ member <- tribble(
 ```{r publication-summary, results='asis'}
 tribble(
         ~PublicationType, ~Count,
-        "Total Publications", npub,
+        "Journal publications, conference entries, and reports", narticle + nproceeding + nreport,
         "Abstract published in conference proceedings", nabstract,
-        "Books Co-Edited", nbook,
+        "Co-edited books", nbook,
+        "Published datasets", sum(bibtype == "Misc"),
         "Book Chapters Published", nchapter,
         "Invited Book Chapters Published", ninvitechapter,
         "Invited Book Chapters Submitted or In preparation", 0,
         "Invited Journal Publications", ninvitejournal,
         "Invited Conference Papers", ninviteconf,
-        "Refereed Conference Papers", nproceeding,
+        "Conference proceedings entries", nproceeding,
         "Non-Refereed Conference Papers", nproceeding_nonref,
-        "Technical Reports or other papers (non-refereed)", nreport,
-        "Journal publications from ASU", nasujournal,
-        "Journal Publications Prior to ASU (All Published)", narticle-nasujournal,
-        "Journal Editorials", npub_editorial,
-        "Manuscripts Submitted or In Revision from ASU", nunpublished,
-        "Patents; Patents pending", npatent
+        "Technical reports and other non-refereed papers", nreport,
+        "Journal publications", narticle,
+        "Editorials (included in journal publications)", npub_editorial,
+        "Manuscripts in preparation", n_in_preparation,
+        "Patents and patent applications", npatent
 ) |>
   filter(Count > 0) |>
   baretable(align = "lp{4in}l")
@@ -113,10 +113,10 @@ tribble(
 ```{r talks-summary, results='asis'}
 tribble(
         ~TalkType, ~Count,
-        "Invited Presentation, External", ntalk_external,
-        "Invited Presentation, Internal", ntalk_internal,
+        "External invited presentations", ntalk_external,
+        "Internal invited presentations", ntalk_internal,
 #        "Invited Conference Presentations, including Students", npresent_student,
-        "Peer-reviewed Conference Presentations, including Students", npresent_peer,
+        "Conference presentations (talks and posters, including students)", npresent_peer,
 #        "Non-refereed Conference Presentations", npresent_non_peer,
 ) |> 
   filter(Count > 0) |>
@@ -132,7 +132,7 @@ tribble(
         ~Index, ~Count,
         "h-index", jtcite$All[2],
         "i10-index", jtcite$All[3],
-        "total citation", jtcite$All[1]
+        "Total citations", jtcite$All[1]
 ) |> 
   baretable(align = "lp{1in}l")
 ```
@@ -142,26 +142,27 @@ tribble(
 ```{r author-symbols, results='asis'}
 tribble(
         ~Symbol, ~notation,
-        "\\textbf{Bold Font}", "Ph.D. Student for whom I am the primary advisor",
-        "\\underline{Underline Font}","Master's Student for whom I am the primary advisor",
+        "\\textbf{Bold text}", "Ph.D. student for whom I am the primary advisor",
+        "\\underline{Underlined text}","Master's student for whom I am the primary advisor",
         "\\textsuperscript{\\#}", "Undergraduate Student",
         "$^\\infty$", "Other/Visiting Student",
         "$^\\times$", "Postdoctoral Researcher",
         "$^\\ddagger$", "High School Student",
+        "\\textsuperscript{*}", "Corresponding author",
         "$^+$", "Equal Contributions",
         "$^\\sim$", "Presenting Author",
 ) |> 
   baretable(align = "lp{1in}l")
 ```
 
-# Journal Articles
+# Journal Publications
 
 ```{r research-papers, results='asis'}
 jtpubs[bibtype == "Article"] |>
   add_bib_section()
 ```
 
-# Papers in Refereed Conference Proceedings
+# Conference Proceedings and Abstracts
 
 ```{r papers-in-proceedings, results='asis'}
 jtpubs[bibtype == "InProceedings"] |>
@@ -189,7 +190,7 @@ jtpubs[bibtype == "Unpublished"] |>
   add_bib_section()
 ```
 
-# Patents
+# Patents and Patent Applications
 
 ```{r patent, results='asis'}
 jtpubs[bibtype == "Patent"] |> 
@@ -221,12 +222,12 @@ jtpubs[bibtype == "Thesis"] |>
 
 ```{r talks, results='asis'}
 jttalks |>
-  arrange(-Year) |>
+  arrange(desc(Year), desc(as.integer(Month))) |>
   mutate(
     Year = as.character(Year),
     Month = as.character(Month),
-    Time = paste(Year, "--", Month, sep = ""),
-    Talk = paste(Title, ". ", Meeting, ". ", Location, sep = ""),
+    Time = paste(month.abb[as.integer(Month)], Year),
+    Talk = paste0(sub("[.]$", "", Title), ". ", sub("[.]$", "", Meeting), ". ", Location),
   ) |>
   select(Time, Talk) |>
   baretable(align = "lp{0.7in}p{6in}")
@@ -241,19 +242,20 @@ jttalks |>
 ```{r service-summary, results='asis'}
 tribble(
         ~ServiceType, ~Count,
-        "Editor, Associate Editor for peer-reviewed journals", neditorial_editor,
-        "Member of Editorial Board", neditorial_board,
-        "International/national conference chaired", nconf_chair,
-        "International/national conference committees", nconf_committee,
-        "International/national conference sessions organized", nconf_session_org,
-        "International/national conference sessions chaired", nconf_session_chair,
-        "Peer Reviewer for Journals", nreview_journal,
-        "Peer Reviewer for Conferences", nreview_conf,
-        "Proposal Review Service for Funding Agencies", nreview_agency,
-        "University-level Committees", ncommittee_university,
-        "Engineering School-level Committees", ncommittee_school,
-        "Unit-level Committees", ncommittee_unit,
-        "Chair for Faculty Search Committees", ncommittee_search_chair,
+        "Journal editorial appointments", neditorial_editor,
+        "Conference proceedings edited or co-edited", nproceedings_edited,
+        "Editorial board memberships", neditorial_board,
+        "Conference organizing or technical committees co-chaired", nconf_chair,
+        "Conference committee appointments", nconf_committee,
+        "Conference sessions organized", nconf_session_org,
+        "Conference sessions and tracks chaired", nconf_session_chair,
+        "Journals for which I have served as a reviewer", nreview_journal,
+        "Conference peer review service entries", nreview_conf,
+        "Proposal review assignments", nreview_agency,
+        "University-level service assignments", ncommittee_university,
+        "Engineering school service assignments", ncommittee_school,
+        "Unit-level service assignments", ncommittee_unit,
+        "Faculty search committees chaired", ncommittee_search_chair,
         "Program-level leadership", nprogram_leader,
 ) |> 
   filter(Count > 0) |>
@@ -267,10 +269,10 @@ tribble(
 jtorgconfs |>
   arrange(-Year) |>
   mutate(
-    Conforg = paste(Role, " of ", Committee, "\\linebreak", "@", Conference, sep = ""),
+    Conforg = paste0(Role, ", ", Committee, "\\linebreak ", Conference),
   ) |>
   select(Year, Conforg, Location) |>
-  baretable(align = "lp{0.7in}p{4.8in}p{2in}")
+  baretable(align = "lp{0.7in}p{4.7in}p{1.25in}")
 ```
 
 # Editorial Services 
@@ -297,10 +299,12 @@ jteditorial |>
 ```{r review, results='asis'}
 jtreviews |>
   select(Entity, Organization) |>
-  baretable(align = "lp{4.5in}p{3in}")
+  baretable(align = "lp{4in}p{2.8in}")
 ```
 
-# University Services
+\Needspace{5\baselineskip}
+
+# University Service
 
 ```{r uniserv, results='asis'}
 jtunivserv |>
@@ -314,7 +318,7 @@ jtunivserv |>
       paste(Start, "--", End, sep = ""),
       paste(Start, "--", End, sep = "")
       ),
-    Uniserv = paste(Committee, " @", Organization, sep = ""),
+    Uniserv = paste(Committee, Organization, sep = ", "),
   ) |>
   select(Years, Role, Uniserv) |>
   baretable(align = "lp{1in}p{1.5in}p{4.3in}")
@@ -334,7 +338,7 @@ jtcommittee |>
       paste(Start, "--", End, sep = ""),
       paste(Start, "--", End, sep = "")
       ),
-    Profserv = paste(Committee, " of ", Organization, sep = ""),
+    Profserv = paste(Committee, Organization, sep = ", "),
   ) |>
   select(Years, Role, Profserv) |>
   baretable(align = "lp{1in}p{1.5in}p{4.3in}")
@@ -342,8 +346,8 @@ jtcommittee |>
 
 \vspace{2em}
 
-\part*{\uppercase{Personnel: Student Supervisor/mentoring, Teaching,
-		Dissertation Committees, Researchers, and Outreach}}
+\part*{\uppercase{Student and Researcher Mentoring, Teaching,
+Dissertation Committees, and Outreach}}
 
 ## Summary of Mentoring
 
@@ -351,15 +355,16 @@ jtcommittee |>
 tribble(
         ~StudentType, ~Count,
         "Mentored Personnel in US Academia (Tenure-track Positions)", nstudent_academia,
-        "PostDoc Researchers", npostdoc,
-        "PhD Students Graduated", nphd_graduated,
-        "PhD Students Current", nphd_current,
-        "MS Students Graduated", nms_graduated,
-        "MS Students Current", nms_current,
-        "Undergraduate research Students", nura,
-        "High-School Research Students", nhsra,
-        "Middle-School Research Students", nmsra,
-        "Student Fellowships and Awards", nstaward,
+        "Postdoctoral researchers", npostdoc,
+        "Ph.D. graduates", nphd_graduated,
+        "Current Ph.D. students", nphd_current,
+        "Incoming Ph.D. students", nphd_incoming,
+        "M.S. graduates", nms_graduated,
+        "Current M.S. students", nms_current,
+        "Undergraduate research students", nura,
+        "High school research students", nhsra,
+        "Middle school research students", nmsra,
+        "Student fellowships, awards, and recognitions", nstaward,
 ) |> 
   filter(Count > 0) |>
   baretable(align = "lp{4in}l")
@@ -372,8 +377,8 @@ tribble(
         ~Item, ~Entry,
         "Undergraduate Courses Taught", nteaching_under,
         "Graduate Courses Taught", nteaching_grad,
-        "Average Undergraduate Teaching Score", nteaching_under_score,
-        "Average Graduate Teaching Score", nteaching_grad_score,
+        "Average undergraduate instructor rating (out of 5)", nteaching_under_score,
+        "Average graduate instructor rating (out of 5)", nteaching_grad_score,
 
 ) |> 
   mutate(Entry = as.character(Entry)) |>
@@ -383,32 +388,32 @@ tribble(
 
 # Mentoring
 
-## PostDoc
+## Postdoctoral Researchers
 
 
 ```{r postdoc, results='asis'}
 allstudents |>
   filter(Degree == "PostDoc") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{0.8in}p{3.1in}")
+  baretable(align = "lp{1.1in}p{1.75in}p{0.85in}p{2.85in}")
 ```
 
 ## Ph.D. Students
 
 ```{r phds, results='asis'}
 allstudents |>
-  filter(c(Degree == "PhD"), (MyRole != "Thesis Committee Member")) |>
+  filter(Degree == "PhD", MyRole != "Thesis Committee Member") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{0.8in}p{3.1in}")
+  baretable(align = "lp{1.1in}p{1.75in}p{0.85in}p{2.85in}")
 ```
 
 ## M.S. Students
 
 ```{r masters, results='asis'}
 allstudents |>
-  filter(c(Degree == "MS"), (MyRole != "Thesis Committee Member")) |>
+  filter(Degree == "MS", MyRole != "Thesis Committee Member") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{0.8in}p{3.1in}")
+  baretable(align = "lp{1.1in}p{1.75in}p{0.85in}p{2.85in}")
 ```
 
 ## Undergraduate Research Students
@@ -417,7 +422,7 @@ allstudents |>
 allstudents |>
   filter(Degree == "URA") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{0.8in}p{3.1in}")
+  baretable(align = "lp{1.1in}p{1.75in}p{0.85in}p{2.85in}")
 ```
 
 ## High School Research Students
@@ -426,7 +431,7 @@ allstudents |>
 allstudents |>
   filter(Degree == "HSRA") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{2.2in}p{2.1in}")
+  baretable(align = "lp{1.1in}p{1.65in}p{1.85in}p{1.95in}")
 ```
 
 ## Visiting Scholars 
@@ -435,25 +440,25 @@ allstudents |>
 allstudents |>
   filter(Degree == "Visiting Scholar") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{2.2in}p{2.1in}")
+  baretable(align = "lp{1.1in}p{1.65in}p{1.85in}p{1.95in}")
 ```
 
-## Served as a Thesis Committee Member for
+## Thesis and Dissertation Committee Service
 
 ```{r thesiscommittee, results='asis'}
 allstudents |>
   filter(MyRole == "Thesis Committee Member") |>
   select(Years, Name, Institute, TopicNotes) |>
-  baretable(align = "lp{1in}p{2in}p{0.8in}p{3.1in}")
+  baretable(align = "lp{1.1in}p{1.75in}p{0.85in}p{2.85in}")
 ```
 \vspace{1ex}
 
-## Student Success
+## Student Fellowships, Awards, and Recognitions
 
 ```{r stdawards, results='asis'}
 jtstdawards |>
   arrange(-Year) |>
-  mutate(StAward = paste(Award, ", @", Organization, sep = "")) |>
+  mutate(StAward = paste(Award, Organization, sep = ", ")) |>
   select(Year, Name, StAward) |>
   baretable(align = "lp{0.5in}p{1.4in}p{4.8in}")
 ```
@@ -469,21 +474,21 @@ jtoutreach |>
 
 # Teaching
 
-## At ASU
+## At Arizona State University
 
 ```{r asuteaching, results='asis'}
 allteaching |>
+  filter(Department %in% c("CEE", "ASU")) |>
   select(CourseTitle, TermYear, Enrollment, JTevaluation) |>
-  filter(grepl("CEE", CourseTitle)) |>
   baretable(align = "lp{3in}p{1in}p{1in}p{1.5in}")
 ```
 
-## At UAkron
+## At the University of Akron
 
 ```{r akronteaching, results='asis'}
 allteaching |>
+  filter(!Department %in% c("CEE", "ASU")) |>
   select(CourseTitle, TermYear, Enrollment, JTevaluation) |>
-  filter(!grepl("CEE", CourseTitle)) |>
   baretable(align = "lp{3in}p{1in}p{1in}p{1.5in}")
 ```
 
@@ -491,40 +496,80 @@ allteaching |>
 
 \part*{\uppercase{Research Support}}
 
-## Summary of Research Support
+```{r funding-layout}
+funding_table <- function(funding_type, show_amounts) {
+  awards <- allgrants |>
+    filter(Type == funding_type, Status != "Pending") |>
+    arrange(desc(Period), desc(Amount))
 
+  if (show_amounts) {
+    awards |>
+      select(Period, Entry, Amount) |>
+      baretable(align = c("l", "p{1in}", "p{\\dimexpr\\linewidth-2in-6\\tabcolsep\\relax}",
+                          ">{\\raggedleft\\arraybackslash}p{1in}"))
+  } else {
+    awards |>
+      select(Period, Entry) |>
+      baretable(align = "lp{1in}p{\\dimexpr\\linewidth-1in-4\\tabcolsep\\relax}")
+  }
+}
+```
+
+::: {.content-visible when-meta="show-funding-summary"}
+
+## Summary of Research Support
 
 ```{r grant-summary, results='asis'}
 tribble(
         ~Item, ~Amount,
         "Total amount of all pending proposals", sumpending,
         "Total amount of all awards", sumgrants,
-        "Tao's recognition in all awards", sumtao,
-        "Total amount of all awards in which Tao is the PI", sumtaopi,
-        "Tao's total award amount received at ASU", sumasutao,
+        "Tao's share of all awards", sumtao,
+        "Total awards with Tao as PI", sumtaopi,
+        "Tao's share of awards at ASU", sumasutao,
 #        "Research Expenditures at ASU", "\\$1,044,653",
 ) |> 
   baretable(align = "lp{4in}l")
 ```
 
+:::
+
+\Needspace{6\baselineskip}
+
 # External Funding
 
-```{r externalfunding, results='asis'} 
+::: {.content-visible when-meta="show-funding-summary"}
 
-allgrants |>
-  filter(Type == "External", Status != "Pending") |>
-  arrange(desc(Period), desc(Amount)) |>
-  select(Period, Entry, Amount) |>
-  baretable(align = "lp{1in}p{5in}p{1.5in}")
+```{r externalfunding-amounts, results='asis'}
+funding_table("External", show_amounts = TRUE)
 ```
+
+:::
+
+::: {.content-visible unless-meta="show-funding-summary"}
+
+```{r externalfunding, results='asis'}
+funding_table("External", show_amounts = FALSE)
+```
+
+:::
+
+\Needspace{6\baselineskip}
 
 # Internal Funding
 
-```{r internalfunding, results='asis'} 
+::: {.content-visible when-meta="show-funding-summary"}
 
-allgrants |>
-  filter(Type == "Internal", Status != "Pending") |>
-  arrange(desc(Period), desc(Amount)) |>
-  select(Period, Entry, Amount) |>
-  baretable(align = "lp{1in}p{5in}p{1.5in}")
+```{r internalfunding-amounts, results='asis'}
+funding_table("Internal", show_amounts = TRUE)
 ```
+
+:::
+
+::: {.content-visible unless-meta="show-funding-summary"}
+
+```{r internalfunding, results='asis'}
+funding_table("Internal", show_amounts = FALSE)
+```
+
+:::

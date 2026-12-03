@@ -1,10 +1,10 @@
 Entity,Organization,Type
-Ad-hoc Reviewer,National Science Foundation,agency
-Panalist,National Science Foundation CMMI-ECI Program,agency
-Ad-hoc Reviewer,Hong Kong Research Grant Council,agency
+Ad hoc reviewer,National Science Foundation,agency
+Panelist,National Science Foundation CMMI-ECI Program,agency
+Ad hoc reviewer,Hong Kong Research Grants Council,agency
 Acta Geotechnica,Springer,journal
 Canadian Geotechnical Journal,Canadian Science Publishing,journal
-Computers and Geomechanics,Elsevier,journal
+Computers and Geotechnics,Elsevier,journal
 Construction and Building Materials,Elsevier,journal
 Engineering Geology,Elsevier,journal
 Engineering with Computers,Springer,journal
@@ -22,7 +22,7 @@ Journal of Hydraulic Engineering,ASCE,journal
 Journal of Infrastructure Preservation and Resilience,Springer,journal
 Journal of Infrastructure Systems,ASCE,journal
 Journal of Materials in Civil Engineering,ASCE,journal
-Journal of Testing and Evaluations,ASTM,journal
+Journal of Testing and Evaluation,ASTM,journal
 Journal of Transportation Engineering,ASCE,journal
 Journal of Renewable and Sustainable Energy,AIP,journal
 Materials and Design,Elsevier,journal
@@ -30,9 +30,9 @@ Microsystem Technologies,Springer,journal
 Natural Hazards,Springer,journal
 Ocean Engineering,Elsevier,journal
 Powder Technology,Elsevier,journal
-The IEEE Robotics and Automation Letters, IEEE, journal
-Science Robotics,Science Magzine,journal
+IEEE Robotics and Automation Letters,IEEE,journal
+Science Robotics,AAAS,journal
 Sensors,MDPI,journal
-"Smart Structures and Systems,  An International Journal",Techno Press,journal
+Smart Structures and Systems,Techno-Press,journal
 Underground Space,Elsevier,journal
-Regular reviewer for conferences," ASCE, TRB, ISSMGE",conference
+Regular reviewer for conferences,"ASCE, TRB, ISSMGE",conference
